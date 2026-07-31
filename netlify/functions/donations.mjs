@@ -63,7 +63,7 @@ export default async function handler(req) {
             createdAt: new Date().toISOString(),
         };
 
-        existing.unshift(donation); // newest first
+        existing.unshift(donation);
         await store.setJSON(KEY, existing);
 
         return new Response(JSON.stringify({ ok: true, donation }), {
