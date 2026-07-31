@@ -9,7 +9,6 @@ let pendingDonation = null;
 document.addEventListener('DOMContentLoaded', () => {
     applyConfig();
     buildAmountGrid();
-    buildTeamGrid();
     startCountdown();
     loadDonations();
 });
@@ -304,33 +303,6 @@ function updateProgress() {
     document.getElementById('remaining-display').textContent =
         '$' + remaining.toLocaleString();
     document.getElementById('progress-fill').style.width = pct.toFixed(2) + '%';
-}
-
-function buildTeamGrid() {
-    const grid = document.getElementById('team-grid');
-    grid.innerHTML = C.team
-        .map((member) => {
-            const initials = member.name
-                .split(' ')
-                .map((w) => w[0])
-                .join('')
-                .toUpperCase()
-                .slice(0, 2);
-            const photoEl = member.photo
-                ? `<img src="${esc(member.photo)}" alt="${esc(member.name)}">`
-                : esc(initials);
-            return `
-      <div class="team-card">
-        <div class="team-photo">${photoEl}</div>
-        <div class="team-name">${esc(member.name)}</div>
-        <div class="team-role">${esc(member.role)}</div>
-        <a href="https://instagram.com/${esc(member.instagram)}" target="_blank" class="ig-link">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          @${esc(member.instagram)}
-        </a>
-      </div>`;
-        })
-        .join('');
 }
 
 function showToast(msg) {
